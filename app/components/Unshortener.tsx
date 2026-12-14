@@ -1,4 +1,5 @@
-import { unshorten } from '../(helpers)/unshorten';
+import { unshorten } from '@/lib/unshorten';
+import CopyButton from './CopyButton';
 import { BsGlobeAmericas as IconGlobe } from 'react-icons/bs';
 import { FaArrowsTurnRight as IconRedirect } from 'react-icons/fa6';
 import { GrStatusUnknown as IconCode } from 'react-icons/gr';
@@ -7,15 +8,23 @@ interface Props {
   url: string;
 }
 
+function isHttpUrl(value: string): boolean {
+  try {
+    const { protocol } = new URL(value);
+    return protocol === 'http:' || protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export default async function Unshortener(props: Props) {
-  let data;
+  let data: Awaited<ReturnType<typeof unshorten>> | null = null;
   let err: string | undefined;
 
   try {
     data = await unshorten(props.url);
   } catch (error) {
-    data = null;
-    err = (error as Error).message;
+    err = error instanceof Error ? error.message : String(error);
   }
 
   return data ? (
@@ -25,7 +34,16 @@ export default async function Unshortener(props: Props) {
           <div className="fw-bold">
             <IconGlobe className="icon"></IconGlobe> Link:
           </div>
-          <a href={data.url as string}>{data.url}</a>
+          <div className="hstack gap-2 flex-wrap">
+            {isHttpUrl(data.url) ? (
+              <a href={data.url} target="_blank" rel="noopener noreferrer">
+                {data.url}
+              </a>
+            ) : (
+              <span>{data.url}</span>
+            )}
+            <CopyButton value={data.url} />
+          </div>
         </div>
       </div>
       <div className="list-group-item">

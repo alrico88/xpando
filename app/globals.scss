@@ -1,19 +1,168 @@
-$primary: #82fb8e;
-$bg-green: #004d40;
+$accent-50: #eafbf0;
+$accent-300: #67e8a5;
+$accent-400: #13d185;
+$accent-600: #008e58;
+$accent-800: #155033;
+$accent-900: #0f3924;
+$accent-950: #0b2417;
 
-@import 'node_modules/bootstrap/scss/bootstrap.scss';
+$neutral-50: #f8fbf9;
+$neutral-100: #e9eeeb;
+$neutral-300: #c0c8c3;
+$neutral-500: #7d8881;
+$neutral-600: #606a64;
+$neutral-700: #454e49;
+$neutral-900: #191e1b;
 
-.bg-intense {
-  background-color: $bg-green;
-  color: white;
+$red-50: #ffefee;
+$red-300: #f1b2ac;
+$red-600: #bd413f;
+$red-800: #842928;
+
+@use 'bootstrap/scss/bootstrap' with (
+  $primary: $accent-300,
+  $secondary: $neutral-700,
+  $danger: $red-600,
+  $body-bg: $neutral-100,
+  $body-color: $neutral-900,
+  $border-color: $neutral-500,
+  $link-color: $accent-800,
+  $link-hover-color: $accent-900,
+  $code-color: $neutral-900,
+  $input-focus-border-color: $accent-600,
+  $focus-ring-color: $accent-600
+);
+
+:root {
+  --accent-50: #{$accent-50};
+  --accent-300: #{$accent-300};
+  --accent-400: #{$accent-400};
+  --accent-600: #{$accent-600};
+  --accent-800: #{$accent-800};
+  --accent-900: #{$accent-900};
+  --accent-950: #{$accent-950};
+
+  --neutral-50: #{$neutral-50};
+  --neutral-100: #{$neutral-100};
+  --neutral-300: #{$neutral-300};
+  --neutral-500: #{$neutral-500};
+  --neutral-600: #{$neutral-600};
+  --neutral-700: #{$neutral-700};
+  --neutral-900: #{$neutral-900};
+
+  --red-50: #{$red-50};
+  --red-300: #{$red-300};
+  --red-600: #{$red-600};
+  --red-800: #{$red-800};
+
+  --color-bg-page: var(--neutral-100);
+  --color-bg-surface: var(--neutral-50);
+  --color-bg-inverse: var(--accent-800);
+
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-disabled: var(--neutral-500);
+  --color-text-inverse: var(--neutral-50);
+  --color-text-on-accent: var(--accent-950);
+
+  --color-border-subtle: var(--neutral-300);
+  --color-border-default: var(--neutral-500);
+  --color-border-strong: var(--neutral-600);
+  --color-border-focus: var(--accent-600);
+  --color-border-focus-inverse: var(--accent-300);
+  --color-separator: var(--neutral-300);
+
+  --color-accent-subtle: var(--accent-50);
+  --color-accent-border: var(--accent-600);
+  --color-accent-solid: var(--accent-300);
+  --color-accent-solid-hover: var(--accent-400);
+  --color-accent-text: var(--accent-800);
+  --color-accent-text-hover: var(--accent-900);
+
+  --color-danger-subtle: var(--red-50);
+  --color-danger-border: var(--red-300);
+  --color-danger-solid: var(--red-600);
+  --color-danger-text: var(--red-800);
+
+  --bs-body-bg: var(--color-bg-page);
+  --bs-body-color: var(--color-text-primary);
+  --bs-border-color: var(--color-border-default);
+  --bs-secondary-color: var(--color-text-secondary);
+  --bs-danger-text-emphasis: var(--color-danger-text);
+  --bs-danger-bg-subtle: var(--color-danger-subtle);
+  --bs-danger-border-subtle: var(--color-danger-border);
+}
+
+.bg-inverse {
+  --color-border-focus: var(--color-border-focus-inverse);
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.bg-accent-subtle {
+  background-color: var(--color-accent-subtle);
 }
 
 a {
-  color: $bg-green;
+  color: var(--color-accent-text);
+
+  &:hover {
+    color: var(--color-accent-text-hover);
+  }
 }
 
-.bg-less {
-  background-color: #e8faec;
+.form-control {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border-default);
+  color: var(--color-text-primary);
+
+  &:focus {
+    background-color: var(--color-bg-surface);
+    border-color: var(--color-accent-border);
+    color: var(--color-text-primary);
+  }
+}
+
+.btn:focus-visible,
+.form-control:focus,
+a:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-text-on-accent);
+  --bs-btn-bg: var(--color-accent-solid);
+  --bs-btn-border-color: var(--color-accent-solid);
+  --bs-btn-hover-color: var(--color-text-on-accent);
+  --bs-btn-hover-bg: var(--color-accent-solid-hover);
+  --bs-btn-hover-border-color: var(--color-accent-solid-hover);
+  --bs-btn-active-color: var(--color-text-on-accent);
+  --bs-btn-active-bg: var(--color-accent-solid-hover);
+  --bs-btn-active-border-color: var(--color-accent-solid-hover);
+  --bs-btn-disabled-color: var(--color-text-on-accent);
+  --bs-btn-disabled-bg: var(--color-accent-solid);
+  --bs-btn-disabled-border-color: var(--color-accent-solid);
+}
+
+.btn-outline-accent {
+  --bs-btn-color: var(--color-accent-text);
+  --bs-btn-border-color: var(--color-accent-border);
+  --bs-btn-hover-color: var(--color-text-inverse);
+  --bs-btn-hover-bg: var(--color-bg-inverse);
+  --bs-btn-hover-border-color: var(--color-bg-inverse);
+  --bs-btn-active-color: var(--color-text-inverse);
+  --bs-btn-active-bg: var(--color-accent-text);
+  --bs-btn-active-border-color: var(--color-accent-text);
+  --bs-btn-disabled-color: var(--color-accent-text);
+  --bs-btn-disabled-border-color: var(--color-accent-border);
+}
+
+.list-group {
+  --bs-list-group-bg: var(--color-bg-surface);
+  --bs-list-group-color: var(--color-text-primary);
+  --bs-list-group-border-color: var(--color-separator);
 }
 
 .icon {
@@ -25,6 +174,7 @@ a {
   color: inherit;
 
   &:hover {
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.8rem;
     text-decoration-style: wavy;

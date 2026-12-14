@@ -12,11 +12,10 @@ You can access the page [here](https://xpando.vercel.app) or use the API `https:
 
 ```bash
 # install dependencies
-corepack enable
-pnpm install
+bun install
 
 # serve in dev mode
-pnpm dev
+bun dev
 ```
 
 ## License
