@@ -1,5 +1,5 @@
 import './globals.scss';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Lato } from 'next/font/google';
 
 const font = Lato({
@@ -17,7 +17,10 @@ export const metadata: Metadata = {
     },
   ],
   keywords: ['unshorten', 'url', 'link', 'unshortener'],
-  themeColor: '#004d40',
+};
+
+export const viewport: Viewport = {
+  themeColor: '#155033',
 };
 
 export default function RootLayout({
